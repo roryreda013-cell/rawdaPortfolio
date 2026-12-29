@@ -51,7 +51,7 @@ const SITE = {
     }
   ],
   "closing": "Good decisions start with good data.",
-  "photo": "assets/images/me.jpg",
+  "photo": "me.jpg",
   "cv": ""
 };
 
@@ -61,14 +61,14 @@ const PROJECTS = [
     "slug": "smart-closet",
     "title": "Smart Closet",
     "summary": "A fashion recommendation system that scores clothing compatibility and suggests outfit combinations.",
-    "thumbnail": "thumbnail.png",
+    "thumbnail": "smart-closet--thumbnail.png",
     "screenshots": [
-      "Overview.png",
-      "Explore-closet.png",
-      "Curated-recommendations.png",
-      "Build-your-outfit.png",
-      "Compatibility-model-evaluation.png",
-      "Model-architecture.svg"
+      "smart-closet--Overview.png",
+      "smart-closet--Explore-closet.png",
+      "smart-closet--Curated-recommendations.png",
+      "smart-closet--Build-your-outfit.png",
+      "smart-closet--Compatibility-model-evaluation.png",
+      "smart-closet--Model-architecture.svg"
     ],
     "files": [],
     "links": {
@@ -161,10 +161,10 @@ const PROJECTS = [
     "slug": "eurosat-land-cover",
     "title": "EuroSAT Multispectral Land Cover Classification",
     "summary": "Deep learning classification of 13-band satellite images into 10 land-cover classes.",
-    "thumbnail": "thumbnail.jpg",
+    "thumbnail": "eurosat-land-cover--thumbnail.jpg",
     "screenshots": [
-      "Land-cover-app-prediction.jpg",
-      "PCA-by-class.png"
+      "eurosat-land-cover--Land-cover-app-prediction.jpg",
+      "eurosat-land-cover--PCA-by-class.png"
     ],
     "files": [],
     "links": {
@@ -269,16 +269,16 @@ const PROJECTS = [
     "slug": "adventureworks-analysis",
     "title": "AdventureWorks Business Analysis",
     "summary": "SQL and Python analysis of customers, products, sales, territories and time trends in AdventureWorks2022.",
-    "thumbnail": "thumbnail.jpg",
+    "thumbnail": "adventureworks-analysis--thumbnail.jpg",
     "screenshots": [
-      "Yearly-revenue.png",
-      "Monthly-revenue-trend.png",
-      "Top-10-customers.png",
-      "Top-10-products-by-revenue.png",
-      "Revenue-by-sales-territory.png"
+      "adventureworks-analysis--Yearly-revenue.png",
+      "adventureworks-analysis--Monthly-revenue-trend.png",
+      "adventureworks-analysis--Top-10-customers.png",
+      "adventureworks-analysis--Top-10-products-by-revenue.png",
+      "adventureworks-analysis--Revenue-by-sales-territory.png"
     ],
     "files": [
-      "AdventureWorks-sales-story.pdf"
+      "adventureworks-analysis--AdventureWorks-sales-story.pdf"
     ],
     "links": {
       "github": "",

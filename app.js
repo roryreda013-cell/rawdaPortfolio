@@ -5,7 +5,7 @@ const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const params = new URLSearchParams(location.search);
 const slot = (text) => (SITE.showPlaceholders ? `<p class="slot">To be added: ${esc(text)}</p>` : "");
 const link = (slug) => `project.html?id=${encodeURIComponent(slug)}`;
-const fileUrl = (slug, name) => `projects/${slug}/${encodeURIComponent(name)}`;
+const fileUrl = (slug, name) => encodeURIComponent(name); // all files sit next to index.html
 const chips = (list) => `<ul class="chips">${list.map((t) => `<li class="chip">${esc(t)}</li>`).join("")}</ul>`;
 const heading = (eyebrow, title, text, tag = "h2") =>
   `<p class="eyebrow">${eyebrow}</p><${tag}>${title}</${tag}>${text ? `<p>${text}</p>` : ""}`;
@@ -63,7 +63,7 @@ const journeySection = () => `<section id="journey"><div class="wrap">${heading(
 const certs = () => `<section id="credentials"><div class="wrap">${heading("Certifications & achievements", "Credentials")}
   <div class="grid">${CERTIFICATIONS.map((c) => `<div class="card lift"><p class="eyebrow">${esc(c.issuer)}</p><h3>${esc(c.name)}</h3>
   ${[["Issued", c.date], ["Credential ID", c.credentialId]].map(([k, v]) => v ? `<p><b>${k}:</b> ${esc(v)}</p>` : SITE.showPlaceholders ? `<p><b>${k}:</b> to be added</p>` : "").join("")}
-  <div class="row">${c.verifyUrl ? `<a class="btn primary" href="${esc(c.verifyUrl)}" target="_blank" rel="noreferrer">Verify</a>` : ""}${c.file ? `<a class="btn" href="assets/certificates/${encodeURIComponent(c.file)}" target="_blank">View certificate</a>` : ""}</div></div>`).join("")}</div></div></section>`;
+  <div class="row">${c.verifyUrl ? `<a class="btn primary" href="${esc(c.verifyUrl)}" target="_blank" rel="noreferrer">Verify</a>` : ""}${c.file ? `<a class="btn" href="${encodeURIComponent(c.file)}" target="_blank">View certificate</a>` : ""}</div></div>`).join("")}</div></div></section>`;
 
 const contact = (tag) => `<section id="contact" class="paper"><div class="wrap two" style="align-items:start"><div>
   ${heading("Contact", "Let's talk about your data.", "Tell me what you are trying to decide, what data you have and when you need an answer.", tag)}<p><b>${esc(SITE.location)}</b></p>${socials()}</div>
@@ -83,8 +83,9 @@ function projectPage() {
     const body = !has ? slot(empty) : Array.isArray(value) ? `<ul>${value.map((v) => `<li>${esc(v)}</li>`).join("")}</ul>` : `<p>${esc(value)}</p>`;
     return `<h2 style="margin-top:2.5rem">${title}</h2>${body}`;
   };
+  const short = (n) => n.split("--").pop();
   const images = (title, list) => !list.length ? "" : `<h2 style="margin-top:2.5rem">${title}</h2><div class="grid gallery">${list.map((n) =>
-    `<figure class="card"><a href="${fileUrl(p.slug, n)}" target="_blank"><img src="${fileUrl(p.slug, n)}" alt="${esc(n)}" loading="lazy"></a><figcaption>${esc(n.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " "))}</figcaption></figure>`).join("")}</div>`;
+    `<figure class="card"><a href="${fileUrl(p.slug, n)}" target="_blank"><img src="${fileUrl(p.slug, n)}" alt="${esc(n)}" loading="lazy"></a><figcaption>${esc(short(n).replace(/\.[^.]+$/, "").replace(/[-_]+/g, " "))}</figcaption></figure>`).join("")}</div>`;
   const shots = p.screenshots || [];
   const l = p.links || {};
   const yt = (l.video || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
@@ -93,7 +94,7 @@ function projectPage() {
     : `<a class="btn primary" href="${esc(l.video)}" target="_blank" rel="noreferrer">Watch the demo</a>`;
   const buttons = [["GitHub repository", l.github], ["Live demo", l.demo], ["Notebook", l.notebook], ["Dataset source", l.dataset]]
     .filter(([, h]) => h).map(([n, h]) => `<a class="btn" href="${esc(h)}" target="_blank" rel="noreferrer">${n} ↗</a>`).join("");
-  const files = (p.files || []).map((f) => `<a class="btn primary" href="${fileUrl(p.slug, f)}" download>Download ${esc(f)}</a>`).join("");
+  const files = (p.files || []).map((f) => `<a class="btn primary" href="${fileUrl(p.slug, f)}" download>Download ${esc(f.split("--").pop())}</a>`).join("");
   return `<section class="paper"><div class="wrap two"><div><a href="projects.html">← All projects</a><p class="eyebrow">${p.categories.map(esc).join(" · ")}</p>
     <h1>${esc(p.title)}</h1><p>${esc(p.summary)}</p>${chips(p.technologies)}</div><div class="card" style="padding:0">${cover(p)}</div></div></section>
     <section><div class="wrap"><div class="card dark"><b>Why it matters.</b> ${esc(p.whyItMatters)}</div>
@@ -104,7 +105,7 @@ function projectPage() {
     ${block("Results", p.results, "measured results")}${block("Business insights", p.insights, "insights")}${block("Business impact", p.businessImpact, "business impact")}${block("My contribution", p.contribution, "your contribution")}
     ${(p.codeExamples || []).map((c) => `<h2>${esc(c.title)}</h2><pre><code>${esc(c.code)}</code></pre>`).join("")}
     ${p.motif === "maze" ? `<h2 style="margin-top:2.5rem">Try pathfinding</h2><p>A website illustration of breadth-first search, not the project's own code. Tap cells to edit walls.</p><div id="maze"></div>` : ""}
-    ${images("Screenshots", shots.filter((n) => !/^dashboard/i.test(n)))}${images("Dashboard previews", shots.filter((n) => /^dashboard/i.test(n)))}
+    ${images("Screenshots", shots.filter((n) => !/^dashboard/i.test(short(n))))}${images("Dashboard previews", shots.filter((n) => /^dashboard/i.test(short(n))))}
     ${!shots.length ? block("Screenshots", "", (p.wanted || ["screenshots"]).join(", ")) : ""}
     ${l.video || SITE.showPlaceholders ? `<h2 style="margin-top:2.5rem">Demo video</h2>${video}` : ""}
     <h2 style="margin-top:2.5rem">Files and links</h2><div class="row">${buttons}${files}</div>${buttons || files ? "" : slot("GitHub link, notebook, documentation and dataset") || "<p>Available on request.</p>"}

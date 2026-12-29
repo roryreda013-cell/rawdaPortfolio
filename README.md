@@ -1,3 +1,6 @@
-# AdventureWorks Business Analysis
+# Rawda Mohamed — Portfolio
 
-حطي هنا صور وملفات المشروع ده، وبعدين اكتبي أساميها في js/data.js (thumbnail / screenshots / files).
+كل الملفات جنب بعض من غير فولدرات. المحتوى في `data.js`.
+
+صور وملفات المشاريع اسمها: `slug--اسم-الملف` (مثلاً `smart-closet--Overview.png`).
+لإضافة ملف: ارفعيه بالاسم ده، واكتبي اسمه الكامل في `data.js`.
